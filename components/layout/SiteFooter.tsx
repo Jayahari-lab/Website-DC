@@ -1,15 +1,23 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { Button } from "@/components/ui/Button";
 import type { SiteSettings } from "@/lib/types";
 
-export function SiteFooter({
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export async function SiteFooter({
   settings,
   analyticsEnabled,
 }: {
   settings: SiteSettings;
   analyticsEnabled: boolean;
 }) {
+  const currentYear = await getCurrentYear();
   const socialEntries = Object.entries(settings.social_links || {}).filter(
     ([, url]) => typeof url === "string" && url.trim().length > 0
   );
@@ -170,7 +178,7 @@ export function SiteFooter({
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#1E2E47] pt-6 text-xs text-[#B8C2D1] sm:flex-row sm:items-center">
           <p>
-            &copy; {new Date().getFullYear()} {settings.business_name}. All rights
+            &copy; {currentYear} {settings.business_name}. All rights
             reserved.
           </p>
           <div className="flex flex-wrap items-center gap-5">

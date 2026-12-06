@@ -1,7 +1,8 @@
 import { ReactNode } from "react";
-import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
+
+export const instant = false;
 
 // Admin layout that ensures a logged‑in staff member with appropriate role.
 export default async function AdminLayout({ children }: { children: ReactNode }) {

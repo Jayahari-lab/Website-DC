@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/Button";
 
 const PRIMARY_NAV = [
@@ -14,10 +14,17 @@ const PRIMARY_NAV = [
   { href: "/about", label: "About" },
 ];
 
-export function SiteHeader({ businessName = "DC Growth" }: { businessName?: string }) {
-  const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+function SiteHeaderShell({
+  businessName,
+  pathname,
+  mobileOpen,
+  setMobileOpen,
+}: {
+  businessName: string;
+  pathname: string;
+  mobileOpen: boolean;
+  setMobileOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#DDE1D5] bg-[#F7F8F3]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
@@ -137,5 +144,36 @@ export function SiteHeader({ businessName = "DC Growth" }: { businessName?: stri
         </nav>
       )}
     </header>
+  );
+}
+
+function SiteHeaderWithPathname({ businessName }: { businessName: string }) {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <SiteHeaderShell
+      businessName={businessName}
+      pathname={pathname}
+      mobileOpen={mobileOpen}
+      setMobileOpen={setMobileOpen}
+    />
+  );
+}
+
+export function SiteHeader({ businessName = "DC Growth" }: { businessName?: string }) {
+  return (
+    <Suspense
+      fallback={
+        <SiteHeaderShell
+          businessName={businessName}
+          pathname=""
+          mobileOpen={false}
+          setMobileOpen={() => {}}
+        />
+      }
+    >
+      <SiteHeaderWithPathname businessName={businessName} />
+    </Suspense>
   );
 }

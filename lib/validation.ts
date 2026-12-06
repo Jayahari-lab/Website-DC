@@ -37,9 +37,7 @@ export const consultationSchema = z.object({
   alternative_times_requested: z.boolean().optional().default(false),
   preferred_times: z.string().trim().max(500).optional().or(z.literal("")),
   consent_accepted: z.literal(true, {
-    errorMap: () => ({
-      message: "Please acknowledge the privacy policy before submitting.",
-    }),
+    error: "Please acknowledge the privacy policy before submitting.",
   }),
   policy_version: z.string().max(60).optional().default("2026-01-draft"),
   idempotency_key: z.string().min(8).max(128).optional(),
@@ -62,9 +60,7 @@ export const contactSchema = z.object({
     .min(10, "Please enter a brief message (at least 10 characters).")
     .max(3000),
   consent_accepted: z.literal(true, {
-    errorMap: () => ({
-      message: "Please acknowledge the privacy policy before submitting.",
-    }),
+    error: "Please acknowledge the privacy policy before submitting.",
   }),
   policy_version: z.string().max(60).optional().default("2026-01-draft"),
   idempotency_key: z.string().min(8).max(128).optional(),

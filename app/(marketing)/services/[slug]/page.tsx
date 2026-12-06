@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight, Check, ShieldAlert, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -11,9 +12,17 @@ import {
   getPublishedCaseStudies,
   getPublishedFaqs,
   getPublishedServiceBySlug,
+  getPublishedServices,
   getSlugRedirect,
 } from "@/lib/content";
 import { formatPackagePrice } from "@/lib/pricing";
+import { SEED_SERVICES } from "@/lib/seed-data";
+
+export async function generateStaticParams() {
+  const services = await getPublishedServices();
+  const list = services.length > 0 ? services : SEED_SERVICES;
+  return list.map((service) => ({ slug: service.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -172,7 +181,7 @@ function PaidAdvertisingExtras() {
   );
 }
 
-export default async function ServiceDetailPage({
+async function ServiceDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -400,5 +409,23 @@ export default async function ServiceDetailPage({
 
       <FinalCta serviceSlug={service.slug} />
     </div>
+  );
+}
+
+export default function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-6xl px-4 py-14 text-sm text-[#4A5568] sm:px-6 sm:py-20">
+          Loading service details…
+        </div>
+      }
+    >
+      <ServiceDetailContent params={params} />
+    </Suspense>
   );
 }

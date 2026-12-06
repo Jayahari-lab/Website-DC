@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/Badge";
 import { requireStaff } from "@/lib/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
+export const instant = false;
+
 export default async function AdminOverviewPage() {
   const staff = await requireStaff();
   const supabase = await createServerSupabaseClient();

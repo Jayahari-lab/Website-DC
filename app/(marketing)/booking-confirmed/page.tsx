@@ -2,7 +2,7 @@
 
 import { Calendar, CheckCircle2, Clock, RefreshCw } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
@@ -24,43 +24,62 @@ function BookingConfirmedInner() {
   const searchParams = useSearchParams();
   const ref = searchParams.get("ref") || "";
   const token = searchParams.get("token") || "";
+  const hasParams = Boolean(ref && token);
 
   const [data, setData] = useState<BookingStatusResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(hasParams);
+  const [error, setError] = useState<string | null>(
+    hasParams ? null : "Missing or invalid confirmation reference."
+  );
+  const [refreshTick, setRefreshTick] = useState(0);
 
-  const loadStatus = useCallback(async () => {
+  useEffect(() => {
+    if (!ref || !token) return;
+    let cancelled = false;
+
+    async function fetchStatus() {
+      try {
+        const res = await fetch(
+          `/api/booking-status?ref=${encodeURIComponent(ref)}&token=${encodeURIComponent(token)}`
+        );
+        const json = (await res.json()) as BookingStatusResponse;
+        if (cancelled) return;
+        if (!res.ok) {
+          setError(json.error || "Unable to verify booking status.");
+        } else {
+          setError(null);
+          setData(json);
+          if (json.status === "confirmed") {
+            trackEvent("booking_confirmed", { status: json.status });
+          }
+        }
+      } catch {
+        if (!cancelled) {
+          setError("Network error while checking confirmation status.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void fetchStatus();
+    return () => {
+      cancelled = true;
+    };
+  }, [ref, token, refreshTick]);
+
+  const handleRefresh = () => {
     if (!ref || !token) {
       setError("Missing or invalid confirmation reference.");
       setLoading(false);
       return;
     }
-
     setLoading(true);
     setError(null);
-    try {
-      const res = await fetch(
-        `/api/booking-status?ref=${encodeURIComponent(ref)}&token=${encodeURIComponent(token)}`
-      );
-      const json = (await res.json()) as BookingStatusResponse;
-      if (!res.ok) {
-        setError(json.error || "Unable to verify booking status.");
-      } else {
-        setData(json);
-        if (json.status === "confirmed") {
-          trackEvent("booking_confirmed", { status: json.status });
-        }
-      }
-    } catch {
-      setError("Network error while checking confirmation status.");
-    } finally {
-      setLoading(false);
-    }
-  }, [ref, token]);
-
-  useEffect(() => {
-    void loadStatus();
-  }, [loadStatus]);
+    setRefreshTick((t) => t + 1);
+  };
 
   if (loading) {
     return (
@@ -116,7 +135,7 @@ function BookingConfirmedInner() {
 
         <button
           type="button"
-          onClick={() => void loadStatus()}
+          onClick={handleRefresh}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4A5568] hover:text-[#0D1728] cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />

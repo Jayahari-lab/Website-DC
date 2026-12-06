@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -28,7 +29,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudyDetailPage({
+async function CaseStudyDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -181,5 +182,23 @@ export default async function CaseStudyDetailPage({
 
       <FinalCta serviceSlug={usedServices[0]?.slug} />
     </article>
+  );
+}
+
+export default function CaseStudyDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-4xl px-4 py-14 text-sm text-[#4A5568] sm:px-6 sm:py-20">
+          Loading case study…
+        </div>
+      }
+    >
+      <CaseStudyDetailContent params={params} />
+    </Suspense>
   );
 }

@@ -3,6 +3,8 @@ import { requireStaff, canManageContent } from "@/lib/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import Link from "next/link";
 
+export const instant = false;
+
 export const metadata = {
   title: "Staff Management",
   description: "Admin portal for managing DC Growth staff members",
@@ -12,6 +14,9 @@ export default async function StaffPage() {
   const staff = await requireStaff(["admin"]);
 
   const supabase = await createServerSupabaseClient();
+  if (!supabase) {
+    redirect("/admin?error=supabase_unconfigured");
+  }
   const { data: staffList, error } = await supabase
     .from("staff_profiles")
     .select("id, email, display_name, role, is_active")
