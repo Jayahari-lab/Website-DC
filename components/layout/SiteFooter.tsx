@@ -18,6 +18,10 @@ export async function SiteFooter({
   analyticsEnabled: boolean;
 }) {
   const currentYear = await getCurrentYear();
+  const hasLiveCalendar = Boolean(settings.booking_url);
+  const consultationLabel = hasLiveCalendar
+    ? "Book a consultation"
+    : "Request a consultation";
   const socialEntries = Object.entries(settings.social_links || {}).filter(
     ([, url]) => typeof url === "string" && url.trim().length > 0
   );
@@ -40,9 +44,8 @@ export async function SiteFooter({
               <span>{settings.business_name}</span>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#B8C2D1]">
-              Execution partner helping service businesses attract more customers and
-              remove operational bottlenecks through high-converting websites,
-              practical AI automation, and performance-driven advertising.
+              Websites, CRM automation, and Meta Ads for local service businesses—built
+              to help customers find you, get in touch, and hear back faster.
             </p>
             <div className="pt-1">
               <Button
@@ -69,7 +72,7 @@ export async function SiteFooter({
                 </li>
                 <li>
                   <Link href="/services/ai-automation" className="hover:text-[#C7F36B]">
-                    AI automation
+                    CRM &amp; AI automation
                   </Link>
                 </li>
                 <li>
@@ -82,7 +85,7 @@ export async function SiteFooter({
                     href="/services/paid-advertising"
                     className="hover:text-[#C7F36B]"
                   >
-                    Paid advertising
+                    Meta Ads
                   </Link>
                 </li>
               </ul>
@@ -128,7 +131,7 @@ export async function SiteFooter({
               <ul className="mt-3 space-y-2.5 text-sm">
                 <li>
                   <Link href="/book" className="hover:text-[#C7F36B]">
-                    Book a consultation
+                    {consultationLabel}
                   </Link>
                 </li>
                 <li>

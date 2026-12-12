@@ -19,8 +19,11 @@ export async function MarketingShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <PreviewBanner visible={preview} />
-      <SiteHeader businessName={settings.business_name} />
-      <main id="main-content" className="flex-1">
+      <SiteHeader
+        businessName={settings.business_name}
+        hasLiveCalendar={Boolean(settings.booking_url)}
+      />
+      <main id="main-content" className="min-w-0 flex-1">
         {children}
       </main>
       <SiteFooter settings={settings} analyticsEnabled={analyticsEnabled} />

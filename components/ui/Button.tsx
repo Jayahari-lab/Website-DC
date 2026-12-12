@@ -52,7 +52,11 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
     analyticsEvent,
   } = props;
 
-  const classes = `inline-flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
+  const hasExplicitDisplay = /\b(?:hidden|block|inline-block|inline|flex|inline-flex|grid|inline-grid)\b/.test(
+    className
+  );
+  const displayClass = hasExplicitDisplay ? "" : "inline-flex";
+  const classes = `${displayClass} items-center justify-center gap-2 transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`.trim();
 
   if (typeof props.href === "string") {
     const { href, onClick } = props;
@@ -77,15 +81,20 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
     onClick,
     variant: _v,
     size: _s,
+    className: _c,
+    children: _ch,
     analyticsEvent: _a,
     ...rest
   } = props;
   void _v;
   void _s;
+  void _c;
+  void _ch;
   void _a;
 
   return (
     <button
+      {...rest}
       type={type}
       className={classes}
       onClick={(e) => {
@@ -94,7 +103,6 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
         }
         onClick?.(e);
       }}
-      {...rest}
     >
       {children}
     </button>

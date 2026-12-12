@@ -22,7 +22,7 @@ export default function NotFound() {
             View work
           </Button>
           <Button href="/book" variant="ink" size="md">
-            Book a consultation
+            Request a consultation
           </Button>
         </div>
       </div>

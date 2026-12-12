@@ -14,16 +14,17 @@ export const attributionSchema = z.object({
 export const consultationSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(120),
   email: z.string().trim().email("Please enter a valid email address.").max(180),
-  company: z.string().trim().min(1, "Please enter your company name.").max(160),
+  company: z.string().trim().max(160).optional().or(z.literal("")),
   service_interest: z
     .string()
     .trim()
-    .min(1, "Please select a service or choose I'm not sure yet.")
-    .max(120),
+    .max(120)
+    .optional()
+    .transform((v) => (v && v.length > 0 ? v : "not-sure")),
   business_goal: z
     .string()
     .trim()
-    .min(10, "Please share a short description of your business goal (at least 10 characters).")
+    .min(10, "Please share a short description of what you want to fix (at least 10 characters).")
     .max(2000),
   website_url: z
     .string()

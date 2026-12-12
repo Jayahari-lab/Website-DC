@@ -69,7 +69,7 @@ async function CaseStudyDetailContent({
           {study.is_sample_project && <Badge tone="warning">Sample project</Badge>}
           {study.industry && <Badge tone="neutral">{study.industry}</Badge>}
           {usedServices.map((s) => (
-            <Badge key={s.id} tone="lime">
+            <Badge key={s.id} tone="neutral">
               {s.name}
             </Badge>
           ))}
@@ -169,7 +169,7 @@ async function CaseStudyDetailContent({
             Want to build a similar solution?
           </p>
           <p className="text-sm text-[#4A5568]">
-            Book a consultation to discuss your goals and constraints.
+            Request a consultation to discuss your goals and constraints.
           </p>
         </div>
         <Button

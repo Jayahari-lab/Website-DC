@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
@@ -73,7 +72,9 @@ export default function ProcessPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-14 sm:px-6 sm:py-20">
       <section className="max-w-3xl space-y-5">
-        <Badge tone="lime">How we work</Badge>
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#4A5568]">
+          How we work
+        </p>
         <h1 className="text-4xl font-bold tracking-tight text-[#0D1728] sm:text-5xl">
           A clear, milestone-driven process with zero guesswork.
         </h1>
@@ -81,9 +82,12 @@ export default function ProcessPage() {
           Every stage defines what we need from you, what DC Growth delivers, and
           when you review and approve before moving forward.
         </p>
-        <div className="pt-1">
+        <div className="flex flex-wrap gap-3 pt-1">
           <Button href="/book" variant="primary" size="lg">
-            Start the process
+            Request a consultation
+          </Button>
+          <Button href="/work#demo" variant="secondary" size="lg">
+            See a demo
           </Button>
         </div>
       </section>

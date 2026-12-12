@@ -19,20 +19,20 @@ const isProd = getAppEnvironment() === "production";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DC Growth | Websites, AI Automation & Paid Advertising",
+    default: "DC Growth | Websites, CRM Automation & Meta Ads",
     template: "%s | DC Growth",
   },
   description:
-    "DC Growth helps service businesses attract more customers and remove operational bottlenecks through high-converting websites, practical AI automation, and performance-driven advertising.",
+    "Websites, CRM automation, and Meta Ads for local service businesses. We help customers find you, get in touch, and hear back faster.",
   robots: isProd
     ? { index: true, follow: true }
     : { index: false, follow: false },
   openGraph: {
     type: "website",
     siteName: "DC Growth",
-    title: "DC Growth | Websites, AI Automation & Paid Advertising",
+    title: "DC Growth | Websites, CRM Automation & Meta Ads",
     description:
-      "High-converting websites, practical AI automation, and performance-driven advertising for service businesses.",
+      "Websites, CRM automation, and Meta Ads for local service businesses.",
   },
 };
 

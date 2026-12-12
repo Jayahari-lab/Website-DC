@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, Calendar, CheckCircle2, Clock } from "lucide-react";
+import { AlertCircle, Calendar, CheckCircle2, ChevronDown, Clock, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -15,6 +15,7 @@ interface BookingFlowProps {
   bookingUrl: string | null;
   durationMins: number | null;
   meetingInstructions: string | null;
+  responseTimeWording: string;
   policyVersion: string;
   previewMode: boolean;
 }
@@ -24,16 +25,18 @@ export function BookingFlow({
   bookingUrl,
   durationMins,
   meetingInstructions,
+  responseTimeWording,
   policyVersion,
   previewMode,
 }: BookingFlowProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const hasLiveCalendar = Boolean(bookingUrl);
 
   const initialService = useMemo(() => {
     const param = searchParams.get("service")?.trim() || "";
     const matched = services.find((s) => s.slug === param);
-    return matched ? matched.slug : "";
+    return matched ? matched.slug : "not-sure";
   }, [searchParams, services]);
 
   const [visitorTimezone] = useState<string>(() => {
@@ -53,16 +56,17 @@ export function BookingFlow({
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [company, setCompany] = useState("");
-  const [serviceInterest, setServiceInterest] = useState(initialService);
   const [businessGoal, setBusinessGoal] = useState("");
+  const [serviceInterest, setServiceInterest] = useState(initialService);
+  const [company, setCompany] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [role, setRole] = useState("");
   const [budgetRange, setBudgetRange] = useState("not-sure");
   const [startTimeline, setStartTimeline] = useState("");
   const [alternativeTimesRequested, setAlternativeTimesRequested] =
-    useState(!bookingUrl);
+    useState(!hasLiveCalendar);
   const [preferredTimes, setPreferredTimes] = useState("");
+  const [showOptionalDetails, setShowOptionalDetails] = useState(false);
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
@@ -106,14 +110,14 @@ export function BookingFlow({
           name,
           email,
           company,
-          service_interest: serviceInterest,
+          service_interest: serviceInterest || "not-sure",
           business_goal: businessGoal,
           website_url: websiteUrl,
           role,
           budget_range: budgetRange,
           start_timeline: startTimeline,
-          alternative_times_requested: alternativeTimesRequested,
-          preferred_times: alternativeTimesRequested ? preferredTimes : "",
+          alternative_times_requested: !hasLiveCalendar || alternativeTimesRequested,
+          preferred_times: preferredTimes,
           consent_accepted: consentAccepted,
           policy_version: policyVersion,
           idempotency_key: idempotencyKey,
@@ -143,7 +147,7 @@ export function BookingFlow({
       }
 
       trackEvent("qualification_submitted", {
-        service: serviceInterest,
+        service: serviceInterest || "not-sure",
         budget_band: budgetRange || "not-sure",
         timeline_band: startTimeline || "unspecified",
       });
@@ -187,7 +191,7 @@ export function BookingFlow({
           <div className="space-y-1">
             <Badge tone="success">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Qualification saved
+              Request saved
             </Badge>
             <h2 className="text-2xl font-bold text-[#0D1728]">
               Choose your consultation time
@@ -237,12 +241,17 @@ export function BookingFlow({
       {/* Left summary column */}
       <aside className="space-y-6 lg:col-span-4">
         <div className="rounded-2xl border border-[#DDE1D5] bg-white p-6 space-y-4">
-          <h2 className="text-lg font-bold text-[#0D1728]">What to expect</h2>
+          <h2 className="text-lg font-bold text-[#0D1728]">What happens next</h2>
           <p className="text-sm leading-relaxed text-[#4A5568]">
-            This consultation is for business owners and marketing or operations
-            leaders evaluating websites, AI automation, or paid advertising.
+            {hasLiveCalendar
+              ? "Share a quick summary of what you want to fix, then pick an open slot on the next screen."
+              : "Jaya or Christian reads every request directly. We reply by email within one business day with 2–3 open call times and a few initial ideas—no sales deck."}
           </p>
           <ul className="space-y-3 border-t border-[#ECEEE6] pt-4 text-sm text-[#0D1728]">
+            <li className="flex items-start gap-2.5">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#4A5568]" aria-hidden="true" />
+              <span>{responseTimeWording}</span>
+            </li>
             {durationMins && (
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#4A5568]" aria-hidden="true" />
@@ -266,16 +275,16 @@ export function BookingFlow({
 
         <div className="rounded-2xl border border-[#DDE1D5] bg-[#ECEEE6] p-5 text-sm">
           <p className="font-semibold text-[#0D1728]">
-            Just have a quick question?
+            Prefer to see an example first?
           </p>
           <p className="mt-1 text-xs text-[#4A5568]">
-            Use our general contact form for partnerships or non-booking enquiries.
+            Walk through our mobile quote flow and interactive CRM follow-up demo before reaching out.
           </p>
           <Link
-            href="/contact"
+            href="/work#demo"
             className="mt-3 inline-block text-xs font-semibold text-[#0D1728] underline"
           >
-            Go to contact form →
+            See a demo →
           </Link>
         </div>
       </aside>
@@ -284,7 +293,7 @@ export function BookingFlow({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-6 rounded-3xl border border-[#DDE1D5] bg-white p-6 sm:p-8 lg:col-span-8"
+        className="space-y-5 rounded-3xl border border-[#DDE1D5] bg-white p-6 sm:p-8 lg:col-span-8"
       >
         {previewMode && (
           <div
@@ -320,18 +329,20 @@ export function BookingFlow({
           />
         </div>
 
+        {/* Core 3 fields first: Name, Email, Problem */}
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="book-name"
               className="block text-sm font-semibold text-[#0D1728]"
             >
-              Full name <span className="text-[#991B1B]">*</span>
+              Your name <span className="text-[#991B1B]">*</span>
             </label>
             <input
               id="book-name"
               name="name"
               type="text"
+              autoComplete="name"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -348,12 +359,13 @@ export function BookingFlow({
               htmlFor="book-email"
               className="block text-sm font-semibold text-[#0D1728]"
             >
-              Work email <span className="text-[#991B1B]">*</span>
+              Email <span className="text-[#991B1B]">*</span>
             </label>
             <input
               id="book-email"
               name="email"
               type="email"
+              autoComplete="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -366,78 +378,23 @@ export function BookingFlow({
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="book-company"
-              className="block text-sm font-semibold text-[#0D1728]"
-            >
-              Company <span className="text-[#991B1B]">*</span>
-            </label>
-            <input
-              id="book-company"
-              name="company"
-              type="text"
-              required
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              aria-invalid={Boolean(fieldErrors.company)}
-              className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
-            />
-            {fieldErrors.company?.[0] && (
-              <p className="mt-1 text-xs text-[#991B1B]">{fieldErrors.company[0]}</p>
-            )}
-          </div>
-
-          <div>
-            <label
-              htmlFor="book-service"
-              className="block text-sm font-semibold text-[#0D1728]"
-            >
-              Service of interest <span className="text-[#991B1B]">*</span>
-            </label>
-            <select
-              id="book-service"
-              name="service_interest"
-              required
-              value={serviceInterest}
-              onChange={(e) => setServiceInterest(e.target.value)}
-              aria-invalid={Boolean(fieldErrors.service_interest)}
-              className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
-            >
-              <option value="">Select a service…</option>
-              {services.map((svc) => (
-                <option key={svc.id} value={svc.slug}>
-                  {svc.name}
-                </option>
-              ))}
-              <option value="not-sure">I&apos;m not sure yet</option>
-            </select>
-            {fieldErrors.service_interest?.[0] && (
-              <p className="mt-1 text-xs text-[#991B1B]">
-                {fieldErrors.service_interest[0]}
-              </p>
-            )}
-          </div>
-        </div>
-
         <div>
           <label
             htmlFor="book-goal"
             className="block text-sm font-semibold text-[#0D1728]"
           >
-            What business goal or bottleneck do you want to solve?{" "}
+            What problem are you trying to solve?{" "}
             <span className="text-[#991B1B]">*</span>
           </label>
           <textarea
             id="book-goal"
             name="business_goal"
-            rows={4}
+            rows={3}
             required
             value={businessGoal}
             onChange={(e) => setBusinessGoal(e.target.value)}
             aria-invalid={Boolean(fieldErrors.business_goal)}
-            placeholder="Share your current situation, what isn't working, and what outcome matters most."
+            placeholder="e.g., Customers struggle to request a quote on mobile, or new inquiries sit in our inbox too long."
             className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
           />
           {fieldErrors.business_goal?.[0] && (
@@ -447,124 +404,206 @@ export function BookingFlow({
           )}
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="book-website"
-              className="block text-sm font-medium text-[#0D1728]"
-            >
-              Website URL <span className="text-xs text-[#4A5568]">(optional)</span>
-            </label>
-            <input
-              id="book-website"
-              name="website_url"
-              type="url"
-              placeholder="https://"
-              value={websiteUrl}
-              onChange={(e) => setWebsiteUrl(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="book-role"
-              className="block text-sm font-medium text-[#0D1728]"
-            >
-              Your role <span className="text-xs text-[#4A5568]">(optional)</span>
-            </label>
-            <input
-              id="book-role"
-              name="role"
-              type="text"
-              placeholder="e.g., Founder, Marketing Lead"
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
-            />
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="book-budget"
-              className="block text-sm font-medium text-[#0D1728]"
-            >
-              Budget expectation{" "}
-              <span className="text-xs text-[#4A5568]">(optional)</span>
-            </label>
-            <select
-              id="book-budget"
-              name="budget_range"
-              value={budgetRange}
-              onChange={(e) => setBudgetRange(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
-            >
-              <option value="not-sure">Not sure yet</option>
-              <option value="scoped-starter">Small focused starter</option>
-              <option value="full-project">Full project scope</option>
-              <option value="ongoing-partner">Ongoing growth partnership</option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="book-timeline"
-              className="block text-sm font-medium text-[#0D1728]"
-            >
-              Preferred start timeline{" "}
-              <span className="text-xs text-[#4A5568]">(optional)</span>
-            </label>
-            <select
-              id="book-timeline"
-              name="start_timeline"
-              value={startTimeline}
-              onChange={(e) => setStartTimeline(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
-            >
-              <option value="">Flexible</option>
-              <option value="immediately">As soon as possible</option>
-              <option value="this-month">Within 30 days</option>
-              <option value="next-quarter">Next 1–3 months</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-[#DDE1D5] bg-[#F7F8F3] p-4 space-y-3">
-          <label className="flex cursor-pointer items-start gap-2.5 text-sm">
-            <input
-              type="checkbox"
-              checked={alternativeTimesRequested}
-              onChange={(e) => setAlternativeTimesRequested(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-[#0D1728]"
-            />
-            <span>
-              {bookingUrl
-                ? "No listed times work for me—let me request alternative times instead."
-                : "Calendar scheduling is currently unavailable—save my details and request times via email."}
-            </span>
+        <div>
+          <label
+            htmlFor="book-service"
+            className="block text-sm font-medium text-[#0D1728]"
+          >
+            Which area fits best?{" "}
+            <span className="text-xs text-[#4A5568]">(optional)</span>
           </label>
+          <select
+            id="book-service"
+            name="service_interest"
+            value={serviceInterest}
+            onChange={(e) => setServiceInterest(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.service_interest)}
+            className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
+          >
+            <option value="not-sure">Not sure yet — help me decide</option>
+            {services.map((svc) => (
+              <option key={svc.id} value={svc.slug}>
+                {svc.name}
+              </option>
+            ))}
+          </select>
+          {fieldErrors.service_interest?.[0] && (
+            <p className="mt-1 text-xs text-[#991B1B]">
+              {fieldErrors.service_interest[0]}
+            </p>
+          )}
+        </div>
 
-          {alternativeTimesRequested && (
-            <div>
-              <label
-                htmlFor="book-alt-times"
-                className="block text-xs font-semibold text-[#0D1728]"
-              >
-                Preferred days/times ({visitorTimezone})
-              </label>
-              <input
-                id="book-alt-times"
-                type="text"
-                placeholder="e.g., Tuesdays or Thursdays between 10am and 2pm"
-                value={preferredTimes}
-                onChange={(e) => setPreferredTimes(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3 py-2 text-sm text-[#0D1728]"
-              />
+        {/* Optional details tucked away so initial form stays quick */}
+        <div className="rounded-2xl border border-[#DDE1D5] bg-[#F7F8F3]">
+          <button
+            type="button"
+            aria-expanded={showOptionalDetails}
+            aria-controls="optional-project-details"
+            onClick={() => setShowOptionalDetails((prev) => !prev)}
+            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-[#0D1728] cursor-pointer"
+          >
+            <span>
+              Add optional details{" "}
+              <span className="font-normal text-[#4A5568]">
+                (website, company, preferred times, budget)
+              </span>
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 text-[#4A5568] transition-transform ${
+                showOptionalDetails ? "rotate-180" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          {showOptionalDetails && (
+            <div
+              id="optional-project-details"
+              className="space-y-4 border-t border-[#DDE1D5] px-4 py-4"
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="book-company"
+                    className="block text-sm font-medium text-[#0D1728]"
+                  >
+                    Business name{" "}
+                    <span className="text-xs text-[#4A5568]">(optional)</span>
+                  </label>
+                  <input
+                    id="book-company"
+                    name="company"
+                    type="text"
+                    autoComplete="organization"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="book-website"
+                    className="block text-sm font-medium text-[#0D1728]"
+                  >
+                    Website URL{" "}
+                    <span className="text-xs text-[#4A5568]">(optional)</span>
+                  </label>
+                  <input
+                    id="book-website"
+                    name="website_url"
+                    type="text"
+                    inputMode="url"
+                    placeholder="yourbusiness.com"
+                    value={websiteUrl}
+                    onChange={(e) => setWebsiteUrl(e.target.value)}
+                    className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="book-alt-times"
+                  className="block text-sm font-medium text-[#0D1728]"
+                >
+                  Preferred days or times ({visitorTimezone}){" "}
+                  <span className="text-xs text-[#4A5568]">(optional)</span>
+                </label>
+                <input
+                  id="book-alt-times"
+                  type="text"
+                  placeholder="e.g., Tuesdays or Thursdays between 10am and 2pm"
+                  value={preferredTimes}
+                  onChange={(e) => setPreferredTimes(e.target.value)}
+                  className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label
+                    htmlFor="book-role"
+                    className="block text-sm font-medium text-[#0D1728]"
+                  >
+                    Your role{" "}
+                    <span className="text-xs text-[#4A5568]">(optional)</span>
+                  </label>
+                  <input
+                    id="book-role"
+                    name="role"
+                    type="text"
+                    placeholder="e.g., Owner"
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="book-budget"
+                    className="block text-sm font-medium text-[#0D1728]"
+                  >
+                    Budget{" "}
+                    <span className="text-xs text-[#4A5568]">(optional)</span>
+                  </label>
+                  <select
+                    id="book-budget"
+                    name="budget_range"
+                    value={budgetRange}
+                    onChange={(e) => setBudgetRange(e.target.value)}
+                    className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
+                  >
+                    <option value="not-sure">Not sure yet</option>
+                    <option value="scoped-starter">Focused starter scope</option>
+                    <option value="full-project">Full project scope</option>
+                    <option value="ongoing-partner">Ongoing partnership</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="book-timeline"
+                    className="block text-sm font-medium text-[#0D1728]"
+                  >
+                    Timeline{" "}
+                    <span className="text-xs text-[#4A5568]">(optional)</span>
+                  </label>
+                  <select
+                    id="book-timeline"
+                    name="start_timeline"
+                    value={startTimeline}
+                    onChange={(e) => setStartTimeline(e.target.value)}
+                    className="mt-1.5 w-full rounded-lg border border-[#C2C8B8] bg-white px-3.5 py-2.5 text-sm text-[#0D1728]"
+                  >
+                    <option value="">Flexible</option>
+                    <option value="immediately">As soon as possible</option>
+                    <option value="this-month">Within 30 days</option>
+                    <option value="next-quarter">Next 1–3 months</option>
+                  </select>
+                </div>
+              </div>
             </div>
           )}
         </div>
+
+        {hasLiveCalendar && (
+          <div className="rounded-xl border border-[#DDE1D5] bg-[#F7F8F3] p-4">
+            <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+              <input
+                type="checkbox"
+                checked={alternativeTimesRequested}
+                onChange={(e) => setAlternativeTimesRequested(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-[#0D1728]"
+              />
+              <span>
+                Skip the calendar picker and email me open times instead.
+              </span>
+            </label>
+          </div>
+        )}
 
         <div>
           <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#4A5568]">
@@ -599,10 +638,10 @@ export function BookingFlow({
           className="w-full sm:w-auto"
         >
           {submitting
-            ? "Saving your request…"
-            : alternativeTimesRequested || !bookingUrl
-              ? "Submit consultation request"
-              : "Continue to scheduling"}
+            ? "Sending your request…"
+            : hasLiveCalendar && !alternativeTimesRequested
+              ? "Continue to scheduling"
+              : "Request a consultation"}
         </Button>
       </form>
     </div>

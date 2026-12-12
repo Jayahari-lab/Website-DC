@@ -101,7 +101,7 @@ function BookingConfirmedInner() {
         </p>
         <div className="flex flex-wrap gap-3">
           <Button href="/book" variant="primary">
-            Book a consultation
+            Request a consultation
           </Button>
           <Button href="/contact" variant="secondary">
             Contact us

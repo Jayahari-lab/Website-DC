@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingFlow } from "@/components/forms/BookingFlow";
-import { Badge } from "@/components/ui/Badge";
 import { getPublishedServices, getSiteSettings } from "@/lib/content";
 import { isPreviewMode } from "@/lib/env";
 
 export const metadata: Metadata = {
-  title: "Book a Consultation",
+  title: "Request a Consultation",
   description:
-    "Tell us about your website, AI automation, or paid advertising goals and choose a consultation time.",
+    "Tell us what you want to improve with your website, CRM automation, or Meta Ads. We reply by email within one business day with call times.",
   alternates: { canonical: "/book" },
 };
 
@@ -18,16 +17,21 @@ export default async function BookPage() {
     getSiteSettings(),
   ]);
 
+  const hasLiveCalendar = Boolean(settings.booking_url);
+
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-14 sm:px-6 sm:py-20">
-      <header className="max-w-3xl space-y-4">
-        <Badge tone="lime">Consultation</Badge>
+      <header className="max-w-3xl space-y-3">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#4A5568]">
+          Consultation
+        </p>
         <h1 className="text-4xl font-bold tracking-tight text-[#0D1728] sm:text-5xl">
-          Book a consultation
+          {hasLiveCalendar ? "Book a consultation" : "Request a consultation"}
         </h1>
         <p className="text-base leading-relaxed text-[#4A5568] sm:text-lg">
-          Share a few details about your goals so we can come prepared, then choose
-          an available time or request alternative times.
+          {hasLiveCalendar
+            ? "Start with your name, email, and what you want to fix, then choose an open call time."
+            : "Start with your name, email, and a short note on what you want to fix. We reply by email within one business day with open call times and a few practical next steps."}
         </p>
       </header>
 
@@ -43,6 +47,7 @@ export default async function BookPage() {
           bookingUrl={settings.booking_url}
           durationMins={settings.meeting_duration_mins}
           meetingInstructions={settings.meeting_instructions}
+          responseTimeWording={settings.response_time_wording}
           policyVersion={settings.privacy_policy_version}
           previewMode={isPreviewMode()}
         />

@@ -252,6 +252,6 @@ export async function getPublishedTeamMembers(): Promise<TeamMember[]> {
     .eq("status", "published")
     .order("display_order", { ascending: true });
 
-  if (error || !data) return SEED_TEAM_MEMBERS;
+  if (error || !data || data.length === 0) return SEED_TEAM_MEMBERS;
   return data as TeamMember[];
 }

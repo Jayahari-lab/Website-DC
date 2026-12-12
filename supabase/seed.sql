@@ -27,9 +27,9 @@ insert into public.site_settings (
   null,
   null,
   '{}'::jsonb,
-  'DC Growth | Websites, AI Automation & Paid Advertising',
-  'DC Growth helps service businesses attract more customers and remove operational bottlenecks through high-converting websites, practical AI automation, and performance-driven advertising.',
-  'We review every new enquiry carefully and follow up with clear next steps.',
+  'DC Growth | Websites, CRM Automation & Meta Ads',
+  'Websites, CRM automation, and Meta Ads for local service businesses. We help customers find you, get in touch, and hear back faster.',
+  'We review every new request personally and reply within one business day with clear next steps.',
   false,
   '2026-01-draft',
   '2026-01-draft',
@@ -44,51 +44,51 @@ insert into public.services (
 ) values
 (
   '11111111-1111-4111-8111-111111111101',
-  'AI Automation',
+  'CRM & AI Automation',
   'ai-automation',
-  'Remove manual handoffs, speed up lead follow-up, and connect your tools with reliable workflows.',
-  'Practical AI and workflow automation designed around real business processes—with human review, clear data boundaries, and maintainable integrations.',
+  'Turn every new inquiry into a CRM record, a follow-up task, and a draft reply—so leads hear back faster.',
+  'Practical CRM and AI workflow automation built around real local-business intake—with human review before outbound replies and zero manual copy-pasting.',
   'workflow',
-  '["Repeated manual data entry across tools", "Slow lead follow-up and missed enquiries", "Disconnected CRM, inbox, and spreadsheet workflows", "Manual weekly reporting and status updates"]'::jsonb,
-  '["Faster response times to new leads", "Fewer handoff errors and dropped tasks", "Cleaner CRM and operational records", "More team capacity without adding headcount"]'::jsonb,
-  'Service businesses and operations teams losing hours each week to repetitive coordination and manual data movement.',
-  1,
-  true,
-  'published',
-  'AI Automation Services | DC Growth',
-  'Practical AI automation for lead routing, CRM updates, document workflows, and reporting—built with human review and clear data boundaries.'
-),
-(
-  '11111111-1111-4111-8111-111111111102',
-  'Website Design & Development',
-  'websites',
-  'Conversion-focused websites engineered for clarity, speed, mobile usability, and easy updates.',
-  'Strategic messaging, responsive UI design, and modern web development built as a measurable business asset rather than visual decoration.',
-  'globe',
-  '["Unclear positioning that confuses qualified visitors", "Slow pages and awkward mobile layouts", "Weak conversion paths to consultation or enquiry", "Hard-to-update pages requiring developer help"]'::jsonb,
-  '["Clearer value proposition for ideal buyers", "Faster page loads and accessible mobile experience", "Higher-intent consultation and enquiry submissions", "Structured CMS editing for your team"]'::jsonb,
-  'Growing businesses whose current website fails to explain what they do, build trust, or convert traffic into qualified calls.',
+  '["New quote requests sit unread in a shared inbox while you are on a job", "Staff manually copy names, numbers, and notes into a CRM or spreadsheet", "Follow-ups slip through the cracks during busy weeks", "No clear view of which inquiries got a reply and which went cold"]'::jsonb,
+  '["Every inquiry automatically creates a CRM record and follow-up task", "Faster replies to new prospects without hiring extra admin staff", "Human-approved draft replies that keep your voice and accuracy", "Clean visibility into open quotes and response times"]'::jsonb,
+  'Service teams losing leads to slow callbacks, manual inbox triage, and disconnected CRM spreadsheets.',
   2,
   true,
   'published',
-  'Website Design & Development | DC Growth',
-  'High-converting websites built with clear messaging, accessible responsive design, fast performance, and maintainable content.'
+  'CRM & AI Automation Services | DC Growth',
+  'Practical CRM and AI automation that turns incoming inquiries into tracked follow-up tasks and faster replies.'
+),
+(
+  '11111111-1111-4111-8111-111111111102',
+  'Websites',
+  'websites',
+  'Mobile-first websites that make it obvious what you do and easy for local customers to request a quote.',
+  'Clear messaging, fast mobile pages, and frictionless quote forms—so a customer on their phone can understand your service and get in touch in under 30 seconds.',
+  'globe',
+  '["Visitors on phones cannot tell what you offer or how to request a quote", "Slow pages and broken mobile menus push callers to competitors", "Long, clunky forms make ready buyers drop off", "Simple copy or service updates require chasing a developer"]'::jsonb,
+  '["A customer requests a quote on mobile in under 30 seconds", "Clear local positioning that builds trust on the first screen", "Fast page loads across phones and tablets", "Clean structure your team owns outright"]'::jsonb,
+  'Local service businesses whose current site looks outdated, breaks on phones, or fails to turn visits into quote requests.',
+  1,
+  true,
+  'published',
+  'Websites for Local Service Businesses | DC Growth',
+  'Mobile-first websites with clear messaging and fast quote forms built for local service businesses.'
 ),
 (
   '11111111-1111-4111-8111-111111111103',
-  'Paid Advertising & Campaign Management',
+  'Meta Ads',
   'paid-advertising',
-  'Structured search and social campaigns with clean tracking, landing-page alignment, and transparent reporting.',
-  'Performance-driven campaign management that separates ad spend from management fees and connects every campaign to measurable lead quality.',
+  'Offer-driven Meta Ads campaigns with clean conversion tracking, matched quote pages, and transparent reporting.',
+  'Local Meta Ads built around a measurable offer—separating your ad spend from our management fee and tying every campaign directly to real inquiries.',
   'megaphone',
-  '["Ad spend wasted on broad or unqualified clicks", "Broken conversion tracking and unclear attribution", "Sending paid traffic to generic, low-converting pages", "Opaque agency reports focused on vanity metrics"]'::jsonb,
-  '["Qualified leads tied to real business enquiries", "Clean attribution from ad click to consultation", "Aligned landing pages that improve conversion rate", "Clear reporting separating spend from fees"]'::jsonb,
-  'Businesses with a validated offer and dedicated media budget ready to scale predictable customer acquisition.',
+  '["Boosted posts and broad Meta campaigns bring clicks but few real quotes", "Broken tracking makes it impossible to know which ad drove an inquiry", "Ad clicks land on a generic homepage instead of a matching offer page", "Agency reports highlight impressions while hiding real cost per lead"]'::jsonb,
+  '["Prospects see a Meta Ad tied to a specific, measurable local offer", "Clean conversion tracking from ad click to CRM inquiry", "Dedicated landing pages matched to each campaign offer", "Clear reporting that separates Meta ad spend from management fees"]'::jsonb,
+  'Local service businesses with a clear offer and dedicated Meta ad budget ready for steady, measurable inquiry flow.',
   3,
   true,
   'published',
-  'Paid Advertising & Campaign Management | DC Growth',
-  'Structured paid advertising with conversion tracking, landing-page alignment, and transparent reporting.'
+  'Meta Ads for Local Service Businesses | DC Growth',
+  'Offer-led Meta Ads management with conversion tracking, matched landing pages, and transparent reporting.'
 )
 on conflict (slug) do nothing;
 
@@ -231,6 +231,30 @@ insert into public.faqs (id, question, answer, category, related_service_ids, di
   'Privacy and data handling',
   '[]'::jsonb,
   10,
+  'published'
+)
+on conflict (id) do nothing;
+
+-- Founders
+insert into public.team_members (id, name, role, biography, photo_url, social_links, display_order, status) values
+(
+  '44444444-4444-4444-8444-444444444401',
+  'Jaya',
+  'Co-Founder · Websites & CRM Automation',
+  'Leads website design, mobile conversion engineering, and CRM & AI workflow automation—making sure local customers can request a quote easily on their phones and every inquiry turns into a tracked follow-up task.',
+  null,
+  '{}'::jsonb,
+  1,
+  'published'
+),
+(
+  '44444444-4444-4444-8444-444444444402',
+  'Christian',
+  'Co-Founder · Meta Ads & Growth Strategy',
+  'Leads Meta Ads campaign management, local offer positioning, conversion tracking, and transparent lead reporting—keeping ad spend billed directly to your Meta account and tied to measurable inquiries.',
+  null,
+  '{}'::jsonb,
+  2,
   'published'
 )
 on conflict (id) do nothing;

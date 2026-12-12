@@ -84,12 +84,12 @@ function AiAutomationExtras() {
               <li>3. Follow-up waits hours or gets missed during busy periods.</li>
             </ol>
           </div>
-          <div className="rounded-xl border border-[#B2DE57] bg-[#F7F8F3] p-5">
-            <Badge tone="lime">After automation</Badge>
+          <div className="rounded-xl border border-[#DDE1D5] bg-[#F7F8F3] p-5">
+            <Badge tone="success">After CRM automation</Badge>
             <ol className="mt-3 space-y-2 text-sm text-[#0D1728]">
-              <li>1. Validated form creates an idempotent CRM record immediately.</li>
-              <li>2. Lead is routed with full campaign context and a prep summary.</li>
-              <li>3. Team receives an alert with one-click human approval for reply.</li>
+              <li>1. Validated quote form creates a CRM contact immediately.</li>
+              <li>2. A follow-up task is assigned with full source and service context.</li>
+              <li>3. Team receives an alert with a draft reply ready for one-click human approval.</li>
             </ol>
           </div>
         </div>
@@ -142,39 +142,38 @@ function PaidAdvertisingExtras() {
   return (
     <section className="grid gap-6 md:grid-cols-2">
       <div className="rounded-2xl border border-[#DDE1D5] bg-white p-6">
-        <h2 className="text-xl font-bold text-[#0D1728]">Readiness checklist</h2>
+        <h2 className="text-xl font-bold text-[#0D1728]">Meta Ads readiness checklist</h2>
         <p className="mt-1 text-sm text-[#4A5568]">
-          Paid ads work best when these four foundations are in place:
+          Local Meta Ads perform best when these four foundations are in place:
         </p>
         <ul className="mt-4 space-y-2.5 text-sm text-[#0D1728]">
           <li className="flex items-start gap-2">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" aria-hidden="true" />
-            <span>Validated offer with clear customer demand</span>
+            <span>A specific, measurable local offer (e.g., seasonal tune-up or free estimate)</span>
           </li>
           <li className="flex items-start gap-2">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" aria-hidden="true" />
-            <span>Dedicated, conversion-focused landing page</span>
+            <span>A mobile-first quote page matching the ad promise</span>
           </li>
           <li className="flex items-start gap-2">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" aria-hidden="true" />
-            <span>Server-verified lead and booking attribution tracking</span>
+            <span>Clean conversion tracking from Meta click to CRM lead</span>
           </li>
           <li className="flex items-start gap-2">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" aria-hidden="true" />
-            <span>Dedicated media budget separate from management fees</span>
+            <span>Dedicated Meta ad budget separate from management fees</span>
           </li>
         </ul>
       </div>
 
       <div className="rounded-2xl border border-[#DDE1D5] bg-white p-6">
         <h2 className="text-xl font-bold text-[#0D1728]">
-          Ad spend vs. management fee
+          Meta ad spend vs. management fee
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[#4A5568]">
-          You pay advertising platforms directly from your own ad account—we never
-          mark up media spend. Our management fee covers strategy, tracking,
-          campaign structure, ongoing optimization, and plain-language reporting tied
-          to real enquiries.
+          You pay Meta directly from your own ad account—we never mark up media spend.
+          Christian manages offer framing, campaign structure, conversion tracking,
+          ongoing testing, and plain-language reporting tied to real inquiries.
         </p>
       </div>
     </section>
@@ -205,14 +204,15 @@ async function ServiceDetailContent({
   const relatedStudies = caseStudies.filter((c) =>
     c.service_ids.includes(service.id)
   );
-  const ctaLabel =
+  const displayTitle =
     service.slug === "ai-automation"
-      ? "Discuss automation"
+      ? "CRM & AI Automation"
       : service.slug === "websites"
-        ? "Discuss a website"
+        ? "Websites"
         : service.slug === "paid-advertising"
-          ? "Discuss advertising"
-          : "Discuss this service";
+          ? "Meta Ads"
+          : service.name;
+  const ctaLabel = "Request a consultation";
 
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-14 sm:px-6 sm:py-20">
@@ -221,12 +221,12 @@ async function ServiceDetailContent({
         <div className="max-w-3xl space-y-5">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C7F36B] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8C2D1] hover:text-[#F7F8F3] hover:underline"
           >
             ← All services
           </Link>
           <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
-            {service.name}
+            {displayTitle}
           </h1>
           <p className="text-base leading-relaxed text-[#B8C2D1] sm:text-lg">
             {service.full_description}
@@ -248,12 +248,12 @@ async function ServiceDetailContent({
               {ctaLabel}
             </Button>
             <Button
-              href="/pricing"
+              href="/work#demo"
               variant="outline"
               size="lg"
               className="border-[#334155] text-[#F7F8F3] hover:bg-white/10"
             >
-              Pricing guidance
+              See a demo
             </Button>
           </div>
         </div>

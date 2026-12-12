@@ -3,37 +3,41 @@ import Link from "next/link";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import {
+  CrmWorkflowDemo,
+  MobileFlowArtifact,
+} from "@/components/work/WorkArtifacts";
 import { WorkFilterGrid } from "@/components/work/WorkFilterGrid";
 import { getPublishedCaseStudies, getPublishedServices } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Work & Case Studies",
+  title: "Work & Demos",
   description:
-    "Explore DC Growth case studies, sample deliverables, and how we connect websites, AI automation, and paid advertising.",
+    "Inspect DC Growth's own mobile contact flow, walk through an interactive CRM follow-up demo, and review published work.",
   alternates: { canonical: "/work" },
 };
 
-const ILLUSTRATIVE_DELIVERABLES = [
+const DELIVERABLE_BLUEPRINTS = [
   {
-    service: "AI Automation",
-    href: "/services/ai-automation",
-    title: "Lead qualification, CRM routing & human-reviewed follow-up",
-    description:
-      "Illustrative workflow: incoming form and booking enquiries are validated, enriched with campaign attribution, logged in Postgres/CRM, and routed to staff with a draft summary.",
-  },
-  {
-    service: "Website Design & Development",
+    service: "Websites",
     href: "/services/websites",
-    title: "Conversion-focused service architecture & consultation funnel",
+    title: "Mobile quote flow & service site",
     description:
-      "Illustrative deliverable: positioning rewrite, accessible responsive UI, structured pricing expectations, and a low-friction qualification + scheduling flow.",
+      "Clear service pages, fast mobile layout, and a short quote form so homeowners or local buyers can reach you in seconds.",
   },
   {
-    service: "Paid Advertising",
-    href: "/services/paid-advertising",
-    title: "Search campaign structure & end-to-end conversion tracking",
+    service: "CRM & AI Automation",
+    href: "/services/ai-automation",
+    title: "Inquiry-to-CRM task & human-approved reply",
     description:
-      "Illustrative deliverable: intent-grouped ad sets, dedicated landing page alignment, server-side attribution capture, and reporting that separates ad spend from fees.",
+      "Every web or ad lead creates a structured CRM record, assigns a follow-up task, and drafts a reply for your team to approve.",
+  },
+  {
+    service: "Meta Ads",
+    href: "/services/paid-advertising",
+    title: "Offer-led Meta Ads & tracked landing page",
+    description:
+      "Local Meta campaigns tied to one measurable offer, matched to a dedicated quote page with ad spend paid directly to Meta.",
   },
 ];
 
@@ -44,71 +48,86 @@ export default async function WorkIndexPage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-16 px-4 py-14 sm:px-6 sm:py-20">
-      <section className="max-w-3xl space-y-5">
-        <Badge tone="lime">Work &amp; deliverables</Badge>
+    <div className="mx-auto max-w-6xl space-y-14 px-4 py-14 sm:px-6 sm:py-20">
+      <section className="max-w-3xl space-y-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#4A5568]">
+          Work &amp; live demos
+        </p>
         <h1 className="text-4xl font-bold tracking-tight text-[#0D1728] sm:text-5xl">
-          Proof built on real context, not fabricated numbers.
+          Real working examples, honestly labeled.
         </h1>
         <p className="text-base leading-relaxed text-[#4A5568] sm:text-lg">
-          We publish client case studies only when metrics, context, and client
-          attribution are explicitly approved.
+          Rather than padding this page with generic mockups or unverified claims, start
+          with our own mobile consultation flow and an interactive CRM task demo using
+          fictional data.
         </p>
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <Button href="#demo" variant="primary" size="md">
+            See the CRM demo
+          </Button>
+          <Button href="/book" variant="secondary" size="md">
+            Request a consultation
+          </Button>
+        </div>
       </section>
 
-      {studies.length > 0 ? (
-        <WorkFilterGrid studies={studies} services={services} />
-      ) : (
-        <section className="space-y-8">
-          <div className="rounded-3xl border border-[#DDE1D5] bg-white p-8 sm:p-10">
-            <Badge tone="warning">No published client case studies yet</Badge>
-            <h2 className="mt-4 text-2xl font-bold text-[#0D1728]">
-              Illustrative deliverables &amp; engagement blueprints
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4A5568]">
-              Rather than inventing placeholder client logos or unverified metrics,
-              the examples below show the exact types of deliverables we build in
-              each practice area.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/process" variant="ink" size="md">
-                See how we work
-              </Button>
-              <Button href="/book" variant="secondary" size="md">
-                Discuss a pilot engagement
-              </Button>
-            </div>
-          </div>
+      {/* Working Example 1: DC Growth's own site */}
+      <MobileFlowArtifact />
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {ILLUSTRATIVE_DELIVERABLES.map((item) => (
-              <article
-                key={item.title}
-                className="flex flex-col justify-between rounded-2xl border border-[#DDE1D5] bg-white p-6"
-              >
-                <div className="space-y-3">
-                  <div className="flex flex-wrap gap-2">
-                    <Badge tone="neutral">Sample deliverable</Badge>
-                    <Badge tone="lime">{item.service}</Badge>
-                  </div>
-                  <h3 className="text-lg font-bold text-[#0D1728]">{item.title}</h3>
-                  <p className="text-sm leading-relaxed text-[#4A5568]">
-                    {item.description}
-                  </p>
-                </div>
-                <div className="mt-5 border-t border-[#ECEEE6] pt-4">
-                  <Link
-                    href={item.href}
-                    className="text-sm font-semibold text-[#0D1728] hover:underline"
-                  >
-                    Explore {item.service} →
-                  </Link>
-                </div>
-              </article>
-            ))}
+      {/* Working Example 2: Interactive fictional CRM workflow demo */}
+      <CrmWorkflowDemo />
+
+      {/* Published Client Case Studies (when approved & published in CMS) */}
+      {studies.length > 0 && (
+        <section className="space-y-6">
+          <div className="space-y-1">
+            <h2 className="text-2xl font-bold tracking-tight text-[#0D1728]">
+              Published client work
+            </h2>
+            <p className="text-sm text-[#4A5568]">
+              Shared only with explicit client permission and verified context.
+            </p>
           </div>
+          <WorkFilterGrid studies={studies} services={services} />
         </section>
       )}
+
+      {/* Concise scope reference below the live artifacts */}
+      <section className="space-y-6">
+        <div className="space-y-1">
+          <h2 className="text-2xl font-bold tracking-tight text-[#0D1728]">
+            What each engagement ships
+          </h2>
+          <p className="text-sm text-[#4A5568]">
+            Concrete deliverables across websites, CRM automation, and Meta Ads.
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {DELIVERABLE_BLUEPRINTS.map((item) => (
+            <article
+              key={item.title}
+              className="flex flex-col justify-between rounded-2xl border border-[#DDE1D5] bg-white p-6"
+            >
+              <div className="space-y-3">
+                <Badge tone="neutral">{item.service}</Badge>
+                <h3 className="text-lg font-bold text-[#0D1728]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#4A5568]">
+                  {item.description}
+                </p>
+              </div>
+              <div className="mt-5 border-t border-[#ECEEE6] pt-4">
+                <Link
+                  href={item.href}
+                  className="text-sm font-semibold text-[#0D1728] hover:underline"
+                >
+                  View {item.service} details →
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <FinalCta />
     </div>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { Badge } from "@/components/ui/Badge";
 import { getSiteSettings } from "@/lib/content";
 import { isPreviewMode } from "@/lib/env";
 
@@ -17,8 +16,10 @@ export default async function ContactPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-10 px-4 py-14 sm:px-6 sm:py-20">
-      <header className="space-y-4">
-        <Badge tone="lime">Contact</Badge>
+      <header className="space-y-3">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#4A5568]">
+          Contact
+        </p>
         <h1 className="text-4xl font-bold tracking-tight text-[#0D1728] sm:text-5xl">
           Start a conversation
         </h1>
