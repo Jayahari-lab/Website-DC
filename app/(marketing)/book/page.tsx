@@ -33,6 +33,10 @@ export default async function BookPage() {
             ? "Start with your name, email, and what you want to fix, then choose an open call time."
             : "Start with your name, email, and a short note on what you want to fix. We reply by email within one business day with open call times and a few practical next steps."}
         </p>
+        <p className="text-sm leading-relaxed text-[#4A5568]">
+          On the call, we’ll review where customers get stuck, identify what to fix
+          first, and outline what a focused project could include.
+        </p>
       </header>
 
       <Suspense

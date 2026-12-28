@@ -68,7 +68,7 @@ export default async function PricingPage() {
           Pricing &amp; scope
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-[#0D1728] sm:text-5xl">
-          Custom-scoped proposals with clear price drivers—never surprise fees.
+          Know what you’re getting before you commit.
         </h1>
         <p className="text-base leading-relaxed text-[#4A5568] sm:text-lg">
           Every engagement is scoped after a short consultation because page count,
@@ -86,11 +86,11 @@ export default async function PricingPage() {
               Example starter scope · Custom quote
             </p>
             <h2 className="text-2xl font-bold tracking-tight text-[#0D1728] sm:text-3xl">
-              What a typical first engagement includes
+              Website and follow-up starter scope
             </h2>
             <p className="text-sm leading-relaxed text-[#4A5568] sm:text-base">
-              Most local service owners start by fixing how mobile visitors request a
-              quote and how quickly their team follows up—before scaling ad spend.
+              Start here if customers struggle to request a quote or your team has
+              trouble tracking incoming inquiries. You can also scope a single service.
             </p>
             <ul className="space-y-2.5 pt-1 text-sm text-[#0D1728]">
               <li className="flex items-start gap-2.5">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { IndustryDemos } from "@/components/work/IndustryDemos";
 import {
   CrmWorkflowDemo,
   MobileFlowArtifact,
@@ -57,19 +58,19 @@ export default async function WorkIndexPage() {
           Real working examples, honestly labeled.
         </h1>
         <p className="text-base leading-relaxed text-[#4A5568] sm:text-lg">
-          Rather than padding this page with generic mockups or unverified claims, start
-          with our own mobile consultation flow and an interactive CRM task demo using
-          fictional data.
+          Inspect our mobile consultation flow and try sample intake and follow-up workflows for HVAC, dental, and roofing businesses.
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Button href="#demo" variant="primary" size="md">
-            See the CRM demo
+          <Button href="#industry-demos" variant="primary" size="md">
+            Try an industry demo
           </Button>
           <Button href="/book" variant="secondary" size="md">
             Request a consultation
           </Button>
         </div>
       </section>
+
+      <IndustryDemos />
 
       {/* Working Example 1: DC Growth's own site */}
       <MobileFlowArtifact />
