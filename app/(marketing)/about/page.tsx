@@ -6,6 +6,18 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { getPublishedTeamMembers, getSiteSettings } from "@/lib/content";
 
+function getLinkedInProfile(value?: string) {
+  try {
+    const url = new URL(value ?? "");
+    if (url.protocol === "https:" && ["linkedin.com", "www.linkedin.com"].includes(url.hostname) && url.pathname.startsWith("/in/")) {
+      return url.href;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export const metadata: Metadata = {
   title: "About",
   description:
@@ -100,6 +112,7 @@ export default async function AboutPage() {
         <div className="grid gap-6 md:grid-cols-2">
           {team.map((member) => {
             const tags = getFounderServiceTags(member.name, member.role);
+            const linkedIn = getLinkedInProfile(member.social_links?.linkedin);
             return (
               <article
                 key={member.id}
@@ -145,6 +158,11 @@ export default async function AboutPage() {
                   <p className="text-sm leading-relaxed text-[#4A5568] sm:text-base">
                     {member.biography}
                   </p>
+                  {linkedIn && (
+                    <a href={linkedIn} className="inline-block text-sm font-semibold text-[#0D1728] underline underline-offset-4">
+                      {member.name} on LinkedIn
+                    </a>
+                  )}
                 </div>
               </article>
             );
